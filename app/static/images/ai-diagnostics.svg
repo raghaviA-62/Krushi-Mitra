@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" role="img" aria-label="AI Crop Disease and Soil Diagnostics">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#143622"/>
+      <stop offset="100%" stop-color="#245537"/>
+    </linearGradient>
+    <linearGradient id="laserGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#34d399" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#86efac"/>
+      <stop offset="50%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes scanMove {
+      0%, 100% { transform: translateY(60px); opacity: 0.9; }
+      50% { transform: translateY(220px); opacity: 0.5; }
+    }
+    @keyframes pulseTarget {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+    @keyframes floatChip {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .scanner-line { animation: scanMove 4s ease-in-out infinite; }
+    .target-box { transform-origin: center; animation: pulseTarget 2.5s ease-in-out infinite; }
+    .ai-chip { animation: floatChip 3.5s ease-in-out infinite; }
+  </style>
+
+  <!-- Background Base -->
+  <rect width="520" height="340" rx="20" fill="url(#bgGrad)"/>
+
+  <!-- Subtle Grid lines -->
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
+    <line x1="40" y1="0" x2="40" y2="340"/>
+    <line x1="120" y1="0" x2="120" y2="340"/>
+    <line x1="200" y1="0" x2="200" y2="340"/>
+    <line x1="280" y1="0" x2="280" y2="340"/>
+    <line x1="360" y1="0" x2="360" y2="340"/>
+    <line x1="440" y1="0" x2="440" y2="340"/>
+    <line x1="0" y1="70" x2="520" y2="70"/>
+    <line x1="0" y1="150" x2="520" y2="150"/>
+    <line x1="0" y1="230" x2="520" y2="230"/>
+  </g>
+
+  <!-- Large Stylized Plant Leaf -->
+  <g transform="translate(180, 50)">
+    <!-- Leaf Stem & Shape -->
+    <path d="M70 230 C70 170, 30 110, 80 20 C130 90, 150 160, 70 230 Z" fill="url(#leafGrad)" filter="url(#glow)"/>
+    <path d="M70 230 C70 170, 30 110, 80 20" stroke="#bbf7d0" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- Leaf Veins -->
+    <path d="M68 180 Q45 160 38 150" stroke="#86efac" stroke-width="2" fill="none"/>
+    <path d="M70 150 Q95 135 110 120" stroke="#86efac" stroke-width="2" fill="none"/>
+    <path d="M72 120 Q52 105 48 95" stroke="#86efac" stroke-width="2" fill="none"/>
+    <path d="M74 90 Q92 78 102 68" stroke="#86efac" stroke-width="2" fill="none"/>
+  </g>
+
+  <!-- Scanner Bounding Reticle -->
+  <g class="target-box" transform="translate(200, 100)">
+    <rect x="0" y="0" width="120" height="130" rx="12" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="8 6"/>
+    <!-- Corner brackets -->
+    <path d="M -5 15 L -5 -5 L 15 -5" stroke="#6ee7b7" stroke-width="4" fill="none"/>
+    <path d="M 105 -5 L 125 -5 L 125 15" stroke="#6ee7b7" stroke-width="4" fill="none"/>
+    <path d="M -5 115 L -5 135 L 15 135" stroke="#6ee7b7" stroke-width="4" fill="none"/>
+    <path d="M 105 135 L 125 135 L 125 115" stroke="#6ee7b7" stroke-width="4" fill="none"/>
+  </g>
+
+  <!-- Animated Scanner Laser Bar -->
+  <g class="scanner-line">
+    <line x1="160" y1="0" x2="360" y2="0" stroke="url(#laserGrad)" stroke-width="4"/>
+    <line x1="180" y1="0" x2="340" y2="0" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="260" cy="0" r="4" fill="#a7f3d0" filter="url(#glow)"/>
+  </g>
+
+  <!-- AI Processing Pill Left -->
+  <g class="ai-chip" transform="translate(30, 80)">
+    <rect width="130" height="70" rx="12" fill="#0f2918" fill-opacity="0.9" stroke="#34d399" stroke-opacity="0.4" stroke-width="1.5"/>
+    <circle cx="25" cy="25" r="10" fill="#22c55e" fill-opacity="0.2"/>
+    <text x="25" y="29" fill="#4ade80" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">✓</text>
+    <text x="44" y="24" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="700">Health: 98%</text>
+    <text x="44" y="38" fill="#94a3b8" font-family="sans-serif" font-size="10">Early Blight: 0%</text>
+    <rect x="18" y="50" width="94" height="6" rx="3" fill="#1e3a2b"/>
+    <rect x="18" y="50" width="86" height="6" rx="3" fill="#34d399"/>
+  </g>
+
+  <!-- Soil Data Pill Right -->
+  <g class="ai-chip" style="animation-delay: -1.5s;" transform="translate(350, 160)">
+    <rect width="140" height="80" rx="12" fill="#0f2918" fill-opacity="0.9" stroke="#34d399" stroke-opacity="0.4" stroke-width="1.5"/>
+    <text x="18" y="25" fill="#a7f3d0" font-family="sans-serif" font-size="10" font-weight="700" letter-spacing="1">SOIL N-P-K RATIO</text>
+    <text x="18" y="45" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="800">Optimal (84:42:39)</text>
+    <text x="18" y="65" fill="#86efac" font-family="sans-serif" font-size="11">pH 6.8 · Loamy Soil</text>
+  </g>
+
+  <!-- Floating Sparkles -->
+  <circle cx="150" cy="50" r="2" fill="#6ee7b7"/>
+  <circle cx="390" cy="70" r="3" fill="#a7f3d0"/>
+  <circle cx="120" cy="270" r="2.5" fill="#34d399"/>
+  <circle cx="430" cy="280" r="2" fill="#6ee7b7"/>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Cultivated fields at golden hour</title><desc id="desc">A warm golden sun rises over lush terraced farmland with rolling hills, misty valleys and scattered trees.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#fce4b5"/><stop offset=".35" stop-color="#f8d090"/><stop offset=".7" stop-color="#e8a76c"/><stop offset="1" stop-color="#c08756"/></linearGradient>
+    <linearGradient id="hill1" x2="0" y2="1"><stop stop-color="#7a9f5a"/><stop offset="1" stop-color="#4a7840"/></linearGradient>
+    <linearGradient id="hill2" x2="0" y2="1"><stop stop-color="#5d8846"/><stop offset="1" stop-color="#3a6338"/></linearGradient>
+    <linearGradient id="field1" x2=".8" y2="1"><stop stop-color="#a5be5c"/><stop offset="1" stop-color="#6d9440"/></linearGradient>
+    <linearGradient id="field2" x2=".5" y2="1"><stop stop-color="#86a847"/><stop offset="1" stop-color="#4a7035"/></linearGradient>
+    <linearGradient id="field3" x2=".3" y2="1"><stop stop-color="#5b8040"/><stop offset="1" stop-color="#2d5230"/></linearGradient>
+    <radialGradient id="sunGlow" cx=".5" cy=".5" r=".5"><stop stop-color="#fff8e0" stop-opacity=".9"/><stop offset=".3" stop-color="#ffe8a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe8a0" stop-opacity="0"/></radialGradient>
+    <filter id="mist"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="5" type="fractalNoise"/><feColorMatrix values=".08 0 0 0 .08 .08 0 0 0 .08 .08 0 0 0 .08 0 0 0 .1 0"/></filter>
+  </defs>
+  <!-- sky -->
+  <rect width="1440" height="900" fill="url(#sky)"/>
+  <!-- sun and glow -->
+  <circle cx="1060" cy="210" r="260" fill="url(#sunGlow)"/>
+  <circle cx="1060" cy="210" r="88" fill="#fff4d4" opacity=".85"/>
+  <circle cx="1060" cy="210" r="62" fill="#fff9e6"/>
+  <!-- distant misty hills -->
+  <path d="M0 460Q180 320 360 410t340 10q170-130 370 20 180 130 370-30v490H0Z" fill="#93a870" opacity=".5" filter="url(#mist)"/>
+  <!-- mid hills -->
+  <path d="M0 520Q200 380 380 480t370-10q190-140 370 30 190 150 320-20v400H0Z" fill="url(#hill1)"/>
+  <!-- mist layer -->
+  <rect y="470" width="1440" height="80" fill="#f5e8c8" opacity=".2" filter="url(#mist)"/>
+  <!-- terrace fields -->
+  <path d="M0 570Q260 500 500 548t450 5q250-50 490 10v337H0Z" fill="url(#field1)"/>
+  <path d="M0 640Q250 560 500 605t440-5q260-70 500 0v300H0Z" fill="url(#field2)"/>
+  <path d="M0 720Q230 650 460 690t480-5q260-80 500-10v225H0Z" fill="url(#field3)"/>
+  <path d="M0 800Q220 740 440 770t490 5q250-60 510-15v140H0Z" fill="#264a2d"/>
+  <!-- terrace lines -->
+  <g fill="none" stroke="#ddd89a" stroke-opacity=".45" stroke-width="6">
+    <path d="M0 582Q260 510 510 555t440-2q255-55 490 7"/>
+    <path d="M0 650Q255 575 510 613t440-2q260-62 490 2"/>
+    <path d="M0 728Q235 660 465 695t478-3q260-72 497-5"/>
+    <path d="M0 804Q220 745 445 775t485 5q250-55 510-10"/>
+  </g>
+  <!-- trees -->
+  <g fill="#2d5035">
+    <path d="M160 540h14v-70h-14zM140 494q24-42 48 0h-48z"/>
+    <path d="M175 505q20-36 40 0h-40z"/>
+    <path d="M1240 530h12v-58h-12zM1225 490q20-35 40 0h-40z"/>
+    <path d="M280 558h10v-45h-10zM270 528q17-28 34 0h-34z"/>
+    <path d="M400 570h10v-40h-10zM392 545q14-24 28 0h-28z"/>
+    <path d="M1100 548h12v-50h-12zM1090 515q17-30 34 0h-34z"/>
+    <path d="M700 560h10v-42h-10zM692 534q14-25 28 0h-28z"/>
+  </g>
+  <!-- small birds -->
+  <g fill="none" stroke="#5a4030" stroke-width="2.5" stroke-linecap="round">
+    <path d="M320 180q8-12 16 0M336 180q8-12 16 0"/>
+    <path d="M460 150q6-10 12 0M472 150q6-10 12 0"/>
+    <path d="M620 200q7-11 14 0M634 200q7-11 14 0"/>
+    <path d="M850 160q6-9 12 0M862 160q6-9 12 0"/>
+  </g>
+  <!-- texture -->
+  <rect width="1440" height="900" filter="url(#grain)" opacity=".08"/>
+</svg>

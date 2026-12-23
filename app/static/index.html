@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="kn">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1a3c28">
+  <meta name="description"
+    content="ಕೃಷಿ ಮಿತ್ರ — ನಿಮ್ಮ ಕೃಷಿಯನ್ನು ಯೋಜಿಸಿ, ಹೊಲ ನಿರ್ವಹಿಸಿ ಮತ್ತು ಫಸಲನ್ನು ನೇರವಾಗಿ ಮಾರಾಟ ಮಾಡಿ.">
+  <title>ಕೃಷಿ ಮಿತ್ರ — Krushi Mitra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Kannada:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+  <!-- ───── Karnataka APMC Live Mandi Top Ticker ───── -->
+  <div class="apmc-top-bar" id="apmc-top-bar" role="region" aria-label="Karnataka APMC Live Mandi Ticker">
+    <div class="apmc-bar-brand">
+      <span class="apmc-live-dot"></span>
+      <span class="apmc-bar-title" data-i18n="apmc_live_title">ಕರ್ನಾಟಕ APMC ಲೈವ್</span>
+      <span class="apmc-bar-meta" id="apmc-ticker-meta">152 ತಾಲೂಕು ಮಂಡಿಗಳು · ಸಿಂಕ್ ಆಗಿದೆ</span>
+    </div>
+    <div class="apmc-ticker-viewport">
+      <div class="apmc-ticker-track" id="apmc-ticker-track">
+        <span class="apmc-ticker-loading" data-i18n="apmc_loading">ಕರ್ನಾಟಕದ 31 ಜಿಲ್ಲೆಗಳ ದೈನಂದಿನ APMC ಮಾರುಕಟ್ಟೆ ದರಗಳು
+          ಲೋಡ್ ಆಗುತ್ತಿವೆ…</span>
+      </div>
+    </div>
+    <div class="apmc-bar-actions">
+      <button type="button" class="apmc-bar-btn" id="btn-apmc-quick-sync" data-i18n="apmc_sync_btn"
+        title="Sync latest APMC Mandi rates">⟳ ಸಿಂಕ್</button>
+      <button type="button" class="apmc-bar-btn apmc-bar-btn-primary" id="btn-open-apmc-explorer"
+        data-i18n="apmc_more_btn">150+ ಮಂಡಿಗಳು ↗</button>
+    </div>
+  </div>
+
+  <!-- ───── Top bar ───── -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M10 2C6 2 3 5 3 9c0 3 2 6 5 8l2 1 2-1c3-2 5-5 5-8 0-4-3-7-7-7Z" fill="#a5c261" />
+          <path d="M10 5v10M7 8c2-2 4-2 6 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="brand-text">ಕೃಷಿ<span class="brand-light" data-i18n="brand_sub">ಮಿತ್ರ</span></span>
+    </a>
+    <div id="live-location-badge" class="location-badge" role="button" tabindex="0"
+      title="Click to refresh live GPS location & weather in °C">
+      <span class="location-pulse"></span>
+      <span id="location-text">📍 ಸ್ಥಳ ಪತ್ತೆಯಾಗುತ್ತಿದೆ…</span>
+    </div>
+    <nav class="topnav">
+      <a href="#features" class="nav-link" data-i18n="nav_features">ವೈಶಿಷ್ಟ್ಯಗಳು</a>
+      <a href="#market" class="nav-link" data-i18n="nav_market">ಮಾರುಕಟ್ಟೆ</a>
+      <a href="#account" class="nav-link" data-i18n="nav_account">ನನ್ನ ಖಾತೆ</a>
+      <div class="notif-wrap hidden" id="notif-wrap">
+        <button type="button" class="notif-btn" id="notif-btn" aria-label="Notifications">
+          🔔 <span class="notif-count hidden" id="notif-count">0</span>
+        </button>
+        <div class="notif-panel hidden" id="notif-panel">
+          <div class="notif-panel-head"><strong data-i18n="notif_title">ಸೂಚನೆಗಳು</strong><button type="button"
+              id="notif-refresh">⟳</button></div>
+          <div class="notif-list" id="notif-list">ಇನ್ನೂ ಯಾವುದೇ ಸೂಚನೆಗಳಿಲ್ಲ.</div>
+        </div>
+      </div>
+      <button class="language-btn" id="language">English</button>
+      <a class="nav-cta" href="#account"><span data-i18n="nav_cta">ಪ್ರಾರಂಭಿಸಿ</span><svg width="14" height="14"
+          viewBox="0 0 14 14" fill="none">
+          <path d="M3 11L11 3M11 3H5M11 3v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg></a>
+    </nav>
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main class="page-shell">
+    <!-- ───── Sidebar (shown after login) ───── -->
+    <aside id="app-sidebar" class="app-sidebar hidden" aria-label="Workspace sections">
+      <div class="sidebar-heading">
+        <span data-i18n="sidebar_kicker">ಕಾರ್ಯಕ್ಷೇತ್ರ</span>
+        <strong data-i18n="sidebar_title">ನ್ಯಾವಿಗೇಟ್</strong>
+      </div>
+      <nav id="sidebar-links" class="sidebar-links"></nav>
+      <div class="sidebar-note"><span>✦</span><span data-i18n="sidebar_note">ನಿಮ್ಮ ಮಾಹಿತಿಯು ನಿಮ್ಮ ಖಾತೆಯೊಂದಿಗೆ
+          ಸುರಕ್ಷಿತವಾಗಿರುತ್ತದೆ.</span></div>
+    </aside>
+
+    <!-- ───── Hero ───── -->
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <div class="hero-badge"><span class="badge-dot"></span> <span data-i18n="hero_badge">ಕರ್ನಾಟಕದ ರೈತರಿಗಾಗಿ
+            ನಿರ್ಮಿಸಲಾಗಿದೆ</span></div>
+        <h1 data-i18n="hero_h1">ಉತ್ತಮ ಕೃಷಿ<br><em>ಉತ್ತಮ ಮಾಹಿತಿಯಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</em></h1>
+        <p class="hero-desc" data-i18n="hero_desc">ನಿಮ್ಮ ಬೆಳೆ ಋತುವನ್ನು ಯೋಜಿಸಿ, ಹೊಲದ ದಾಖಲೆಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡಿ ಮತ್ತು
+          ನಿಮ್ಮ ಫಸಲನ್ನು ನೇರವಾಗಿ ಖರೀದಿದಾರರಿಗೆ ಮಾರಾಟ ಮಾಡಿ — ಎಲ್ಲವೂ ಒಂದೇ ವೇದಿಕೆಯಲ್ಲಿ.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#account">
+            <span data-i18n="hero_cta_primary">ಪ್ರಾರಂಭಿಸಿ</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a class="btn btn-ghost" href="#market">
+            <span data-i18n="hero_cta_secondary">ಮಾರುಕಟ್ಟೆ ನೋಡಿ</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M3 11L11 3M11 3H5M11 3v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-avatars">
+            <span class="trust-avatar" style="background:#8bc34a">🌾</span>
+            <span class="trust-avatar" style="background:#ff9800">🧑‍🌾</span>
+            <span class="trust-avatar" style="background:#4caf50">🌱</span>
+          </div>
+          <span class="trust-text" data-i18n="hero_trust">ಕರ್ನಾಟಕದಾದ್ಯಂತ ರೈತರು ಮತ್ತು ಖರೀದಿದಾರರ ನೇರ ಸಂಪರ್ಕ</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-art" aria-label="Illustration of cultivated fields at sunrise">
+          <div class="hero-art-glow"></div>
+          <img class="hero-farm-image" src="/static/images/hero-farm.svg"
+            alt="Green fields and hills beneath a warm sunrise" loading="eager">
+          <div class="hero-float-card float-card-1">
+            <div class="float-icon">🌤</div>
+            <div><strong data-i18n="fc_weather">ಹವಾಮಾನ</strong><small data-i18n="fc_weather_sub">7-ದಿನಗಳ
+                ಮುನ್ಸೂಚನೆ</small></div>
+          </div>
+          <div class="hero-float-card float-card-2">
+            <div class="float-icon">📈</div>
+            <div><strong data-i18n="fc_price">₹2,400</strong><small data-i18n="fc_price_sub">ಮಾರುಕಟ್ಟೆ
+                ದರ/ಕ್ವಿಂಟಾಲ್</small></div>
+          </div>
+          <div class="hero-float-card float-card-3">
+            <div class="float-icon">🌱</div>
+            <div><strong data-i18n="fc_ragi">ರಾಗಿ</strong><small data-i18n="fc_ragi_sub">ಕೊಯ್ಲಿಗೆ ಸಿದ್ಧವಾಗಿದೆ</small>
+            </div>
+          </div>
+          <div class="hero-float-card float-card-4">
+            <div class="float-icon">🔬</div>
+            <div><strong data-i18n="fc_ai">AI ರೋಗ ಪರೀಕ್ಷೆ</strong><small data-i18n="fc_ai_sub">ಎಲೆ ಮತ್ತು ಮಣ್ಣಿನ
+                ಆರೋಗ್ಯ</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── Stats ribbon ───── -->
+    <section class="stats-ribbon" aria-label="Platform highlights">
+      <div class="stat-ribbon-item">
+        <div class="stat-ribbon-icon">🌾</div>
+        <div><strong data-i18n="sr_1">ಕೃಷಿ ನಿರ್ವಹಣೆ</strong><small data-i18n="sr_1_sub">ಹೊಲ, ಬೆಳೆ ಮತ್ತು ದಾಖಲೆಗಳು</small>
+        </div>
+      </div>
+      <div class="stat-ribbon-item">
+        <div class="stat-ribbon-icon">🌤</div>
+        <div><strong data-i18n="sr_2">ಹವಾಮಾನ ಮಾಹಿತಿ</strong><small data-i18n="sr_2_sub">7-ದಿನಗಳ ಸ್ಥಳೀಯ ಮುನ್ಸೂಚನೆ</small>
+        </div>
+      </div>
+      <div class="stat-ribbon-item">
+        <div class="stat-ribbon-icon">🤝</div>
+        <div><strong data-i18n="sr_3">ನೇರ ವ್ಯಾಪಾರ</strong><small data-i18n="sr_3_sub">ಮಧ್ಯವರ್ತಿಗಳಿಲ್ಲದೆ ನ್ಯಾಯಯುತ
+            ಬೆಲೆ</small></div>
+      </div>
+      <div class="stat-ribbon-item">
+        <div class="stat-ribbon-icon">🔬</div>
+        <div><strong data-i18n="sr_4">AI ಬೆಳೆ ಸಲಹೆಗಾರ</strong><small data-i18n="sr_4_sub">ಮಣ್ಣಿನ ಆಧಾರಿತ ಬೆಳೆ
+            ಅಂದಾಜು</small></div>
+      </div>
+    </section>
+
+    <!-- ───── Features ───── -->
+    <section id="features" class="features-section">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="feat_tag">ನಮ್ಮ ಸೇವೆಗಳು</span>
+        <h2 data-i18n="feat_h2">ನಿಮ್ಮ ಕೃಷಿಗೆ ಬೇಕಾದ ಎಲ್ಲವೂ,<br>ಒಂದೇ ವೇದಿಕೆಯಲ್ಲಿ.</h2>
+        <p data-i18n="feat_desc">ಬಿತ್ತನೆಯಿಂದ ಮಾರಾಟದವರೆಗೆ — ರೈತರ ಕೆಲಸಕ್ಕೆ ಪೂರಕವಾಗಿ ವಿನ್ಯಾಸಗೊಳಿಸಲಾದ ಸಾಧನಗಳು.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card feature-card-accent">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <rect x="3" y="6" width="22" height="16" rx="3" stroke="currentColor" stroke-width="1.8" />
+              <path d="M3 11h22M10 6v16" stroke="currentColor" stroke-width="1.8" />
+            </svg>
+          </div>
+          <h3 data-i18n="f1_t">ರೈತ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</h3>
+          <p data-i18n="f1_d">ನಿಮ್ಮ ಎಲ್ಲಾ ಹೊಲಗಳು, ಬೆಳೆ ವೇಳಾಪಟ್ಟಿ, ಖರ್ಚು ಮತ್ತು ಆರ್ಡರ್‌ಗಳನ್ನು ಒಂದೇ ನೋಟದಲ್ಲಿ ನೋಡಿ.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="14" r="10" stroke="currentColor" stroke-width="1.8" />
+              <path d="M14 8v6l4 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="f2_t">ಬೆಳೆ ವೇಳಾಪಟ್ಟಿ</h3>
+          <p data-i18n="f2_d">ಪ್ರತಿ ಹೊಲದ ಬಿತ್ತನೆ ದಿನಾಂಕ, ಬೆಳವಣಿಗೆಯ ಹಂತ, ನೀರಾವರಿ ಮತ್ತು ಗೊಬ್ಬರದ ವಿವರಗಳನ್ನು ದಾಖಲಿಸಿ.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <path d="M7 21V11l7-6 7 6v10a1 1 0 01-1 1H8a1 1 0 01-1-1Z" stroke="currentColor" stroke-width="1.8" />
+              <path d="M11 22v-6h6v6" stroke="currentColor" stroke-width="1.8" />
+            </svg>
+          </div>
+          <h3 data-i18n="f3_t">ನೇರ ಮಾರುಕಟ್ಟೆ</h3>
+          <p data-i18n="f3_d">ಫೋಟೋ ಮತ್ತು ಬೆಲೆಯೊಂದಿಗೆ ನಿಮ್ಮ ಉತ್ಪನ್ನವನ್ನು ಪಟ್ಟಿ ಮಾಡಿ. ಖರೀದಿದಾರರು ನೇರವಾಗಿ ಆರ್ಡರ್
+            ಮಾಡುತ್ತಾರೆ.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <path d="M14 3l3 7h7l-5.5 5 2 7L14 18l-6.5 4 2-7L4 10h7Z" stroke="currentColor" stroke-width="1.8" />
+            </svg>
+          </div>
+          <h3 data-i18n="f4_t">AI ಬೆಳೆ ಸಲಹೆಗಾರ</h3>
+          <p data-i18n="f4_d">ಮಣ್ಣಿನ N-P-K ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ ಸೂಕ್ತ ಬೆಳೆ ಅಂದಾಜು ಪಡೆಯಿರಿ ಮತ್ತು ಎಲೆ ಫೋಟೋ ಪರೀಕ್ಷಿಸಿ.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <path d="M5 20c2-8 5-12 9-15 4 3 7 7 9 15" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" />
+              <path d="M14 5v18M8 14c3-1 6-1 12 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="f5_t">ಹವಾಮಾನ ಮುನ್ಸೂಚನೆ</h3>
+          <p data-i18n="f5_d">GPS ಆಧಾರಿತ ಪ್ರತಿ ಹೊಲಕ್ಕೂ ನಿಖರವಾದ 7-ದಿನಗಳ ಸ್ಥಳೀಯ ಹವಾಮಾನ ಮುನ್ಸೂಚನೆ (°C ನಲ್ಲಿ).</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <rect x="4" y="4" width="20" height="20" rx="2" stroke="currentColor" stroke-width="1.8" />
+              <path d="M4 10h20M10 10v14" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="17" cy="17" r="2" fill="currentColor" />
+            </svg>
+          </div>
+          <h3 data-i18n="f6_t">ಕೃಷಿ ಹಣಕಾಸು</h3>
+          <p data-i18n="f6_d">ಪ್ರತಿ ಹೊಲದ ಖರ್ಚು ಮತ್ತು ಆದಾಯವನ್ನು ದಾಖಲಿಸಿ ನಿವ್ವಳ ಲಾಭ/ನಷ್ಟವನ್ನು ಪರಿಶೀಲಿಸಿ.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── Visual Showcase / How It Works ───── -->
+    <section class="visual-showcase-section" aria-label="Visual tools showcase">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="show_tag">ಆಧುನಿಕ ಕೃಷಿ ತಂತ್ರಜ್ಞಾನ</span>
+        <h2 data-i18n="show_h2">ಬುದ್ಧಿವಂತ ತಂತ್ರಜ್ಞಾನ,<br>ಹೊಲದಲ್ಲೇ ಸುಲಭ ಬಳಕೆ.</h2>
+        <p data-i18n="show_desc">ಕರ್ನಾಟಕದ ರೈತರಿಗೆ ಹೆಚ್ಚಿನ ಇಳುವರಿ ಮತ್ತು ನೇರ ಲಾಭ ತಂದುಕೊಡುವ ಮೂರು ಪ್ರಮುಖ ಸ್ತಂಭಗಳು.</p>
+      </div>
+      <div class="showcase-grid">
+        <article class="showcase-card showcase-card-1">
+          <div class="showcase-img-wrap">
+            <img src="/static/images/weather-analytics.svg" alt="Local Micro-climate Weather Intelligence"
+              class="showcase-img" loading="lazy">
+            <span class="showcase-pill showcase-pill-weather">
+              <span class="pulse-dot"></span> <span data-i18n="sh1_pill">ಲೈವ್ GPS ಹವಾಮಾನ</span>
+            </span>
+          </div>
+          <div class="showcase-body">
+            <div class="showcase-step" data-i18n="sh1_step">01 · ಮುನ್ಸೂಚನೆ</div>
+            <h3 data-i18n="sh1_t">ಸೂಕ್ಷ್ಮ-ಹವಾಮಾನ ಮಾಹಿತಿ</h3>
+            <p data-i18n="sh1_d">ನಿಮ್ಮ ಹೊಲದ GPS ಸ್ಥಳದ ಆಧಾರದ ಮೇಲೆ ಮಳೆಯ ಸಾಧ್ಯತೆ, ಸಿಂಪಡಣೆಗೆ ಸೂಕ್ತ ಸಮಯ ಮತ್ತು ತೇವಾಂಶ
+              ತಿಳಿಯಿರಿ.</p>
+            <div class="showcase-tag-list">
+              <span data-i18n="sh1_t1">🌧 ಓಪನ್-ಮೆಟಿಯೋ ರೇಡಾರ್</span>
+              <span data-i18n="sh1_t2">🌡 ಮಣ್ಣಿನ ತಾಪಮಾನ</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="showcase-card showcase-card-2">
+          <div class="showcase-img-wrap">
+            <img src="/static/images/ai-diagnostics.svg" alt="AI Disease Screening and Soil Diagnostics"
+              class="showcase-img" loading="lazy">
+            <span class="showcase-pill showcase-pill-ai">
+              <span class="pulse-dot ai-dot"></span> <span data-i18n="sh2_pill">AI ದೃಷ್ಟಿ ಮತ್ತು ML</span>
+            </span>
+          </div>
+          <div class="showcase-body">
+            <div class="showcase-step" data-i18n="sh2_step">02 · ರಕ್ಷಣೆ</div>
+            <h3 data-i18n="sh2_t">AI ರೋಗ ಪತ್ತೆ ಮತ್ತು ಮಣ್ಣು ಪರೀಕ್ಷೆ</h3>
+            <p data-i18n="sh2_d">ಎಲೆಯ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ರೋಗದ ಲಕ್ಷಣ ತಿಳಿಯಿರಿ ಅಥವಾ ಮಣ್ಣಿನ N-P-K ಮೌಲ್ಯಗಳಿಂದ ಸೂಕ್ತ ಬೆಳೆ
+              ಅಂದಾಜಿಸಿ.</p>
+            <div class="showcase-tag-list">
+              <span data-i18n="sh2_t1">🔬 ಎಲೆ ರೋಗ ವಿಶ್ಲೇಷಣೆ</span>
+              <span data-i18n="sh2_t2">🧪 N-P-K ಮಣ್ಣಿನ ಸಮತೋಲನ</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="showcase-card showcase-card-3">
+          <div class="showcase-img-wrap">
+            <img src="/static/images/direct-market.svg" alt="Direct Farmer to Buyer Marketplace" class="showcase-img"
+              loading="lazy">
+            <span class="showcase-pill showcase-pill-market">
+              <span class="pulse-dot market-dot"></span> <span data-i18n="sh3_pill">0% ಮಧ್ಯವರ್ತಿಗಳು</span>
+            </span>
+          </div>
+          <div class="showcase-body">
+            <div class="showcase-step" data-i18n="sh3_step">03 · ಸಮೃದ್ಧಿ</div>
+            <h3 data-i18n="sh3_t">ನೇರ ಫಸಲು ಮಾರುಕಟ್ಟೆ</h3>
+            <p data-i18n="sh3_d">ಹೊಲದಿಂದ ನೇರವಾಗಿ ಫಸಲನ್ನು ಮಾರಾಟ ಮಾಡಿ. ನಗರದ ಖರೀದಿದಾರರನ್ನು ನೇರವಾಗಿ ತಲುಪಿ ಉತ್ತಮ ಬೆಲೆ
+              ಪಡೆಯಿರಿ.</p>
+            <div class="showcase-tag-list">
+              <span data-i18n="sh3_t1">🌾 100% ನೇರ ಲಾಭ</span>
+              <span data-i18n="sh3_t2">⚡ ವೇಗದ ಸ್ಥಳೀಯ ಆರ್ಡರ್</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───── Auth ───── -->
+    <section id="account" class="auth-section">
+      <div class="auth-layout">
+        <div class="auth-intro">
+          <span class="section-tag" data-i18n="auth_tag">ನಿಮ್ಮ ಖಾತೆ</span>
+          <h2 data-i18n="auth_h2">ಪ್ರತಿ ಹಂಗಾಮಿಗೂ<br>ಇನ್ನಷ್ಟು ಸ್ಪಷ್ಟತೆ.</h2>
+          <p data-i18n="auth_desc">ಮುಂದುವರಿಸಲು ಲಾಗಿನ್ ಆಗಿ, ಅಥವಾ ಹೊಸದಾಗಿ ರೈತ ಅಥವಾ ಖರೀದಿದಾರರ ಖಾತೆ ತೆರೆಯಿರಿ.</p>
+          <div class="auth-benefits">
+            <div class="auth-benefit"><span>✓</span> <span data-i18n="auth_b1">ಉಚಿತ ಬಳಕೆ — ಯಾವುದೇ ಚಂದಾ ಶುಲ್ಕವಿಲ್ಲ</span>
+            </div>
+            <div class="auth-benefit"><span>✓</span> <span data-i18n="auth_b2">ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಎರಡರಲ್ಲೂ ಲಭ್ಯ</span>
+            </div>
+            <div class="auth-benefit"><span>✓</span> <span data-i18n="auth_b3">ನಿಮ್ಮ ಮಾಹಿತಿ ಸಂಪೂರ್ಣ
+                ಸುರಕ್ಷಿತವಾಗಿರುತ್ತದೆ</span></div>
+          </div>
+        </div>
+        <div class="auth-card">
+          <div class="auth-tabs"><span class="tab-active" data-i18n="auth_tab">ಲಾಗಿನ್ ಆಗಿ ಅಥವಾ ಖಾತೆ ತೆರೆಯಿರಿ</span><span
+              class="secure-label"><svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <rect x="2" y="5" width="8" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2" />
+                <path d="M4 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.2" />
+              </svg> <span data-i18n="auth_secure">ಸುರಕ್ಷಿತ</span></span></div>
+          <p id="notice" class="notice" data-i18n="auth_notice">ಸ್ವಾಗತ. ಪ್ರಾರಂಭಿಸಲು ನಿಮ್ಮ ಖಾತೆಯ ಪ್ರಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.
+          </p>
+          <form id="auth">
+            <label><span data-i18n="auth_name_lbl">ನಿಮ್ಮ ಹೆಸರು</span><input name="name" autocomplete="name"
+                data-i18n-ph="auth_name_ph" placeholder="ಹೊಸ ಖಾತೆಗೆ ಅಗತ್ಯವಿದೆ"></label>
+            <div class="form-row">
+              <label><span data-i18n="auth_email_lbl">ಇಮೇಲ್ ವಿಳಾಸ</span><input name="email" type="email"
+                  autocomplete="email" data-i18n-ph="auth_email_ph" placeholder="you@example.com" required></label>
+              <label><span data-i18n="auth_pass_lbl">ಪಾಸ್‌ವರ್ಡ್</span><input name="password" type="password"
+                  minlength="10" autocomplete="current-password" data-i18n-ph="auth_pass_ph"
+                  placeholder="ಕನಿಷ್ಠ 10 ಅಕ್ಷರಗಳು" required></label>
+            </div>
+            <label><span data-i18n="auth_role_lbl">ನಾನು ಸೇರುತ್ತಿರುವುದು</span><select name="role">
+                <option value="farmer" data-i18n="role_farmer">🌱 ರೈತ (Farmer)</option>
+                <option value="buyer" data-i18n="role_buyer">🧺 ಖರೀದಿದಾರ (Buyer)</option>
+              </select></label>
+            <div class="auth-actions">
+              <button class="btn btn-secondary" type="button" id="register"><span data-i18n="btn_register">ಖಾತೆ
+                  ತೆರೆಯಿರಿ</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M3 7h8M7 3v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg></button>
+              <button class="btn btn-primary" type="submit"><span data-i18n="btn_signin">ಲಾಗಿನ್ ಆಗಿ</span><svg
+                  width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M3 11L11 3M11 3H5M11 3v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── Dashboard (after login) ───── -->
+    <section id="dashboard" class="dashboard hidden">
+      <div class="dashboard-heading">
+        <div>
+          <span class="section-tag" data-i18n="dash_tag">ಕೃಷಿ ಮಿತ್ರ ಕಾರ್ಯಕ್ಷೇತ್ರ</span>
+          <h2 id="welcome">ಸ್ವಾಗತ</h2>
+          <p data-i18n="dash_sub">ನಿಮ್ಮ ಭೂಮಿ, ಮಣ್ಣು ಸಲಹೆ, ಫಸಲು ಮತ್ತು ಮಾರುಕಟ್ಟೆ ಲಾಭಾಂಶದ ಸಂಪೂರ್ಣ ನಿಯಂತ್ರಣ ಕೇಂದ್ರ.</p>
+        </div>
+        <button id="logout" class="btn btn-outline"><span data-i18n="btn_signout">ಲಾಗ್ ಔಟ್</span><svg width="14"
+            height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M5 2H3a1 1 0 00-1 1v8a1 1 0 001 1h2M9 10l3-3-3-3M6 7h6" stroke="currentColor" stroke-width="1.4"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg></button>
+      </div>
+
+      <!-- Database & System Status Card -->
+      <div class="db-status-banner">
+        <div class="db-info-left">
+          <span class="db-pulse-dot"></span>
+          <div>
+            <div class="db-title-row">
+              <span class="db-badge" id="db-engine-badge">SQLite</span>
+              <strong id="db-name-label">krushi_mitra.db</strong>
+            </div>
+            <small id="db-status-desc">🟢 ಡೇಟಾಬೇಸ್ ಸಂಪರ್ಕಗೊಂಡಿದೆ</small>
+          </div>
+        </div>
+        <div class="db-info-right">
+          <div class="db-stat-pill">
+            <span class="pill-label" data-i18n="db_loc_lbl">ಪತ್ತೆಯಾದ ಸ್ಥಳ:</span>
+            <strong id="db-gps-status">ಕರ್ನಾಟಕ ಪ್ರದೇಶ</strong>
+          </div>
+          <div class="db-stat-pill">
+            <span class="pill-label" data-i18n="db_plat_lbl">ವೇದಿಕೆ:</span>
+            <strong data-i18n="db_ver">ಕೃಷಿ ಮಿತ್ರ v2.4</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs for Dedicated Dashboards -->
+      <nav class="dash-tab-nav" id="dash-tab-nav" aria-label="Dashboard views">
+        <button type="button" class="dash-tab-btn active" data-view="view-overview" data-roles="farmer,buyer,admin"
+          data-i18n="tab_overview">📊 ಅವಲೋಕನ</button>
+        <button type="button" class="dash-tab-btn" data-view="view-land" data-roles="farmer" data-i18n="tab_land">🌾
+          ನನ್ನ ಭೂಮಿ ಮತ್ತು ಹೊಲಗಳು</button>
+        <button type="button" class="dash-tab-btn" data-view="view-soil" data-roles="farmer" data-i18n="tab_soil">🧪 AI
+          ಮಣ್ಣು ಮತ್ತು ಬೆಳೆ ಸಲಹೆಗಾರ</button>
+        <button type="button" class="dash-tab-btn" data-view="view-pricing" data-roles="farmer,buyer,admin"
+          data-i18n="tab_pricing">📈 APMC ಮಂಡಿಗಳು ಮತ್ತು ಲಾಭಾಂಶ</button>
+        <button type="button" class="dash-tab-btn" data-view="view-harvest" data-roles="farmer"
+          data-i18n="tab_harvest">📦 ಉತ್ಪನ್ನ ಮಾರಾಟ ಮತ್ತು ಆರ್ಡರ್‌ಗಳು</button>
+        <button type="button" class="dash-tab-btn" data-view="view-buyer" data-roles="buyer" data-i18n="tab_buyer">🛒
+          ನನ್ನ ಕಾರ್ಟ್ ಮತ್ತು ಆರ್ಡರ್‌ಗಳು</button>
+        <button type="button" class="dash-tab-btn" data-view="view-finances" data-roles="farmer"
+          data-i18n="tab_finances">💰 ಕೃಷಿ ಹಣಕಾಸು</button>
+        <button type="button" class="dash-tab-btn" data-view="view-schemes" data-roles="farmer"
+          data-i18n="tab_schemes">🏛️ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು</button>
+        <button type="button" class="dash-tab-btn" data-view="view-admin" data-roles="admin"
+          data-i18n="tab_admin">🛠️ ನಿರ್ವಾಹಕ ಫಲಕ</button>
+        <button type="button" class="dash-tab-btn" data-view="view-roadmap" data-roles="farmer,buyer,admin"
+          data-i18n="tab_roadmap">🚀 ಮುಂದಿನ ಸೌಲಭ್ಯಗಳು</button>
+      </nav>
+
+      <!-- VIEW 1: OVERVIEW -->
+      <div class="dash-view-pane active" id="view-overview">
+        <div id="onboarding-stepper" class="onboarding-stepper"></div>
+        <div id="dashcards" class="stats-grid"></div>
+        <pre id="dash" class="hidden"></pre>
+        <div class="overview-grid">
+          <div class="overview-card">
+            <div class="card-heading"><span class="card-icon">🌤</span><span class="section-tag"
+                data-i18n="ov_weather_tag">ಹೊಲದ ಹವಾಮಾನ (GPS)</span></div>
+            <h3 data-i18n="ov_weather_h3">ಇಂದಿನ ಸೂಕ್ಷ್ಮ-ಹವಾಮಾನ</h3>
+            <div id="overview-weather-box" class="overview-box">ಲೈವ್ ಹವಾಮಾನ ನೋಡಲು ನಿಮ್ಮ ಹೊಲವನ್ನು ಸೇರಿಸಿ.</div>
+          </div>
+          <div class="overview-card">
+            <div class="card-heading"><span class="card-icon">📈</span><span class="section-tag"
+                data-i18n="ov_mandi_tag">APMC ಮಂಡಿ ದರಗಳು</span></div>
+            <h3 data-i18n="ov_mandi_h3">ಕರ್ನಾಟಕ ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳು</h3>
+            <div id="overview-mandi-box" class="overview-box">ಇಂದಿನ APMC ಮಾರುಕಟ್ಟೆ ದರಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ…</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: MY LAND & FIELDS -->
+      <div class="dash-view-pane" id="view-land">
+        <div class="manage-grid">
+          <article class="manage-card" id="add-farm-card">
+            <div class="card-heading"><span class="card-icon green-icon">🌿</span><span class="section-tag"
+                data-i18n="land_tag">ನಿಮ್ಮ ಭೂಮಿ</span></div>
+            <h3 data-i18n="land_h3">ಹೊಲವನ್ನು ಸೇರಿಸಿ</h3>
+            <p data-i18n="land_desc">ಟ್ರ್ಯಾಕಿಂಗ್ ಪ್ರಾರಂಭಿಸಲು ಹೊಲದ ಸ್ಥಳ ಮತ್ತು ವಿಸ್ತೀರ್ಣವನ್ನು ಉಳಿಸಿ.</p>
+            <form id="farmform">
+              <div class="loc-autofill-banner">
+                <button type="button" id="btn-autodetect-farm" class="btn btn-secondary btn-sm"
+                  data-i18n="btn_autodetect">
+                  📍 ನನ್ನ ಹೊಲದ ಸ್ಥಳ ಸ್ವಯಂ ಪತ್ತೆ ಮಾಡಿ
+                </button>
+                <span id="farm-loc-status" class="farm-loc-status" data-i18n="farm_loc_hint">GPS ಅಕ್ಷಾಂಶ-ರೇಖಾಂಶ
+                  ಸ್ವಯಂಚಾಲಿತವಾಗಿ ತುಂಬುತ್ತದೆ</span>
+              </div>
+              <input name="name" data-i18n-ph="farm_name_ph" placeholder="ಹೊಲದ ಹೆಸರು" required>
+              <div class="form-row">
+                <select name="district" required>
+                  <option value="" data-i18n="choose_district">ಜಿಲ್ಲೆ ಆಯ್ಕೆಮಾಡಿ</option>
+                  <option>Bagalkot</option>
+                  <option>Bidar</option>
+                  <option>Chamarajanagar</option>
+                  <option>Chikkaballapura</option>
+                  <option>Gadag</option>
+                  <option>Haveri</option>
+                  <option>Koppal</option>
+                  <option>Ramanagara</option>
+                  <option>Vijayapura</option>
+                  <option>Vijayanagara</option>
+                  <option>Yadgir</option>
+                  <option>Bengaluru Urban</option>
+                  <option>Bengaluru Rural</option>
+                  <option>Belagavi</option>
+                  <option>Ballari</option>
+                  <option>Chikkamagaluru</option>
+                  <option>Chitradurga</option>
+                  <option>Dakshina Kannada</option>
+                  <option>Davanagere</option>
+                  <option>Dharwad</option>
+                  <option>Hassan</option>
+                  <option>Kalaburagi</option>
+                  <option>Kodagu</option>
+                  <option>Kolar</option>
+                  <option>Mandya</option>
+                  <option>Mysuru</option>
+                  <option>Raichur</option>
+                  <option>Shivamogga</option>
+                  <option>Tumakuru</option>
+                  <option>Udupi</option>
+                  <option>Uttara Kannada</option>
+                </select>
+                <input name="area_acres" type="number" min="0.1" step=".1" data-i18n-ph="area_ph"
+                  placeholder="ವಿಸ್ತೀರ್ಣ (ಎಕರೆಗಳಲ್ಲಿ)" required>
+              </div>
+              <details open>
+                <summary data-i18n="gps_summary">GPS ನಿರ್ದೇಶಾಂಕಗಳು (°C ನಲ್ಲಿ ಸ್ಥಳೀಯ ಹವಾಮಾನಕ್ಕಾಗಿ)</summary>
+                <div class="form-row"><input name="latitude" type="number" step="any" data-i18n-ph="lat_ph"
+                    placeholder="ಅಕ್ಷಾಂಶ"><input name="longitude" type="number" step="any" data-i18n-ph="lng_ph"
+                    placeholder="ರೇಖಾಂಶ"></div>
+              </details>
+              <button class="btn btn-primary"><span data-i18n="btn_save_farm">ಹೊಲ ಉಳಿಸಿ</span><svg width="14"
+                  height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M3 7h8M9 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></button>
+            </form>
+          </article>
+          <article class="manage-card">
+            <div class="card-heading"><span class="card-icon green-icon">📅</span><span class="section-tag"
+                data-i18n="sched_tag">ಬೆಳೆ ವೇಳಾಪಟ್ಟಿ</span></div>
+            <h3 data-i18n="sched_h3">ಬೆಳೆ, ನೀರಾವರಿ ಮತ್ತು ಗೊಬ್ಬರ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ</h3>
+            <p data-i18n="sched_desc">ನಿಮ್ಮ ಹೊಲಕ್ಕೆ ಬೆಳೆಗಳನ್ನು ನಿಯೋಜಿಸಿ, ನೀರಾವರಿ ಮತ್ತು ಗೊಬ್ಬರ ದಾಖಲಿಸಿ.</p>
+            <div id="land-tools-host"></div>
+          </article>
+        </div>
+        <div id="land-extra-tools-host" class="tool-grid" style="margin-top:20px"></div>
+      </div>
+
+      <!-- VIEW 3: AI SOIL & CROP ADVISOR -->
+      <div class="dash-view-pane" id="view-soil">
+        <div class="soil-advisor-layout">
+          <article class="manage-card">
+            <div class="card-heading"><span class="card-icon">🧪</span><span class="section-tag"
+                data-i18n="soil_tag">ಮಣ್ಣಿನ ರಾಸಾಯನಿಕ ವಿವರ</span></div>
+            <h3 data-i18n="soil_h3">AI ಮಣ್ಣು ಆಧಾರಿತ ಬೆಳೆ ಸಹಾಯಕ</h3>
+            <p data-i18n="soil_desc">ಕರ್ನಾಟಕದ ಪ್ರಾದೇಶಿಕ ಮಣ್ಣಿನ ಮಾದರಿ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಮಣ್ಣು ಪರೀಕ್ಷೆಯ ಮೌಲ್ಯಗಳನ್ನು ನಮೂದಿಸಿ.
+            </p>
+            <form id="soil-assistant-form">
+              <label><span data-i18n="soil_preset_lbl">ಕರ್ನಾಟಕ ಪ್ರಾದೇಶಿಕ ಮಣ್ಣಿನ ಮಾದರಿಗಳು</span>
+                <select id="soil-preset-dropdown">
+                  <option value="custom">⚙️ ಕಸ್ಟಮ್ ಮಣ್ಣಿನ ಮೌಲ್ಯಗಳು (Custom)</option>
+                  <option value="mandya">🌾 ಮಂಡ್ಯ / ಮೈಸೂರು - ಕೆಂಪು ಮಣ್ಣು (N: 55, P: 28, K: 42, pH: 6.5)</option>
+                  <option value="belagavi">🌱 ಬೆಳಗಾವಿ / ಧಾರವಾಡ - ಕಪ್ಪು ಮಣ್ಣು (N: 85, P: 38, K: 55, pH: 7.4)</option>
+                  <option value="shivamogga">🌿 ಮಲೆನಾಡು / ಶಿವಮೊಗ್ಗ - ಜಂಬಿಟ್ಟಿಗೆ ಮಣ್ಣು (N: 45, P: 18, K: 35, pH: 5.6)
+                  </option>
+                  <option value="raichur">🌾 ರಾಯಚೂರು / ಬಳ್ಳಾರಿ - ಮೆಕ್ಕಲು ಮಣ್ಣು (N: 95, P: 45, K: 60, pH: 7.2)</option>
+                  <option value="kolar">🍅 ಕೋಲಾರ / ಚಿಕ್ಕಬಳ್ಳಾಪುರ - ಒಣ ಮಣ್ಣು (N: 60, P: 32, K: 48, pH: 6.8)</option>
+                </select>
+              </label>
+              <div class="form-row">
+                <label><span data-i18n="soil_n">ಸಾರಜನಕ (N) kg/ha</span><input name="N" type="number" step="any"
+                    value="60" required></label>
+                <label><span data-i18n="soil_p">ರಂಜಕ (P) kg/ha</span><input name="P" type="number" step="any" value="30"
+                    required></label>
+              </div>
+              <div class="form-row">
+                <label><span data-i18n="soil_k">ಪೊಟ್ಯಾಷ್ (K) kg/ha</span><input name="K" type="number" step="any"
+                    value="40" required></label>
+                <label><span data-i18n="soil_ph">ಮಣ್ಣಿನ pH (0 - 14)</span><input name="ph" type="number" step="0.1"
+                    min="0" max="14" value="6.5" required></label>
+              </div>
+              <div class="form-row">
+                <label><span data-i18n="soil_temp">ತಾಪಮಾನ (°C)</span><input name="temperature" type="number" step="any"
+                    value="26" required></label>
+                <label><span data-i18n="soil_hum">ತೇವಾಂಶ (%)</span><input name="humidity" type="number" step="any"
+                    value="65" required></label>
+              </div>
+              <label><span data-i18n="soil_rain">ಹಂಗಾಮಿ ಮಳೆ (mm)</span><input name="rainfall" type="number" step="any"
+                  value="90" required></label>
+              <button class="btn btn-primary" type="submit" data-i18n="btn_ask_soil">ಮಣ್ಣಿನ ಸಲಹೆ ಪಡೆಯಿರಿ ➔</button>
+            </form>
+          </article>
+          <article class="manage-card">
+            <div class="card-heading"><span class="card-icon">🤖</span><span class="section-tag"
+                data-i18n="soil_eval_tag">ಸಲಹೆಗಾರರ ವಿಶ್ಲೇಷಣೆ</span></div>
+            <h3 data-i18n="soil_eval_h3">ಶಿಫಾರಸು ಮಾಡಿದ ಬೆಳೆಗಳು ಮತ್ತು ಮಣ್ಣಿನ ಆರೋಗ್ಯ</h3>
+            <div id="soil-output-card" class="soil-output-card">
+              <div class="advisor-intro-box">
+                <span style="font-size:32px">🌱</span>
+                <strong data-i18n="soil_ready_title">ಮಣ್ಣಿನ ಮೌಲ್ಯಮಾಪನಕ್ಕೆ ಸಿದ್ಧ</strong>
+                <p data-i18n="soil_ready_desc">N-P-K ಅನುಪಾತ ವಿಶ್ಲೇಷಿಸಲು, ಸೂಕ್ತ ಬೆಳೆ ಹೊಂದಾಣಿಕೆ ಶೇಕಡಾವಾರು ನೋಡಲು ಮತ್ತು
+                  ಗೊಬ್ಬರ ಸಲಹೆ ಪಡೆಯಲು "ಮಣ್ಣಿನ ಸಲಹೆ ಪಡೆಯಿರಿ" ಒತ್ತಿರಿ.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div id="soil-extra-tools-host" class="tool-grid" style="margin-top:20px"></div>
+      </div>
+
+      <!-- VIEW 4: MARKET TRENDS & MARGIN CALCULATOR -->
+      <div class="dash-view-pane" id="view-pricing">
+        <div class="margin-calculator-layout">
+          <article class="manage-card">
+            <div class="card-heading"><span class="card-icon">⚖️</span><span class="section-tag"
+                data-i18n="calc_tag">ಲಾಭಾಂಶ ಮತ್ತು ಲಾಭ ಲೆಕ್ಕಾಚಾರ</span></div>
+            <h3 data-i18n="calc_h3">ಮಂಡಿ vs ನೇರ ಮಾರಾಟ ಲಾಭಾಂಶ</h3>
+            <p data-i18n="calc_desc">ಸ್ಥಳೀಯ APMC ಮಂಡಿ ಮಧ್ಯವರ್ತಿಗಳಿಗೆ ಮಾರಾಟ ಮಾಡುವ ಬದಲು ನೇರವಾಗಿ ಮಾರಾಟ ಮಾಡಿದರೆ ಎಷ್ಟು ಲಾಭ
+              ಸಿಗುತ್ತದೆ ಎಂದು ಲೆಕ್ಕಹಾಕಿ.</p>
+            <form id="margin-calc-form">
+              <label><span data-i18n="calc_crop_lbl">ಬೆಳೆ / ಉತ್ಪನ್ನ ಆಯ್ಕೆಮಾಡಿ</span>
+                <select id="margin-crop-select" required></select>
+              </label>
+              <div class="form-row">
+                <label><span data-i18n="calc_cost_lbl">ನಿಮ್ಮ ಉತ್ಪಾದನಾ ವೆಚ್ಚ (₹/ಕೆ.ಜಿ)</span><input id="calc-cost"
+                    type="number" step="0.5" value="14" required></label>
+                <label><span data-i18n="calc_qty_lbl">ಫಸಲಿನ ಪ್ರಮಾಣ (ಕೆ.ಜಿ)</span><input id="calc-qty" type="number"
+                    step="10" value="500" required></label>
+              </div>
+              <div class="form-row">
+                <label><span data-i18n="calc_mandi_lbl">ಪ್ರಸ್ತುತ ಮಂಡಿ ದರ (₹/ಕೆ.ಜಿ)</span><input id="calc-mandi-rate"
+                    type="number" step="0.5" value="22" readonly></label>
+                <label><span data-i18n="calc_retail_lbl">ಪ್ರಸ್ತುತ ಚಿಲ್ಲರೆ ಮಾರುಕಟ್ಟೆ ದರ (₹/ಕೆ.ಜಿ)</span><input
+                    id="calc-retail-rate" type="number" step="0.5" value="38" readonly></label>
+              </div>
+              <label><span data-i18n="calc_direct_lbl">ಕೃಷಿ ಮಿತ್ರದಲ್ಲಿ ನಿಮ್ಮ ನೇರ ಮಾರಾಟ ಬೆಲೆ (₹/ಕೆ.ಜಿ)</span>
+                <input id="calc-direct-price" type="number" step="0.5" value="28" required>
+              </label>
+              <div class="price-hint-bar">
+                <span data-i18n="calc_tip">💡 ಸಲಹೆ: ನಿಮ್ಮ ನೇರ ಮಾರಾಟ ಬೆಲೆಯನ್ನು ಬದಲಾಯಿಸಿ ಮಂಡಿ ದರದೊಂದಿಗೆ ನಿವ್ವಳ ಲಾಭವನ್ನು
+                  ಹೋಲಿಸಿ ನೋಡಿ.</span>
+              </div>
+            </form>
+          </article>
+
+          <article class="manage-card">
+            <div class="card-heading"><span class="card-icon">💰</span><span class="section-tag"
+                data-i18n="comp_tag">ಲಾಭದ ಹೋಲಿಕೆ</span></div>
+            <h3 data-i18n="comp_h3">ನಿಮ್ಮ ಅಂದಾಜು ಲಾಭ ಮತ್ತು ಮಾರ್ಜಿನ್</h3>
+            <div class="margin-comparison-box">
+              <div class="margin-comp-grid">
+                <div class="comp-col comp-mandi">
+                  <span class="comp-tag" data-i18n="comp_mandi_tag">ದಲ್ಲಾಳಿ / ಮಂಡಿಗೆ ಮಾರಾಟ</span>
+                  <div class="comp-price" id="res-mandi-price">₹22 / kg</div>
+                  <div class="comp-profit">ನಿವ್ವಳ ಲಾಭ: <strong id="res-mandi-profit">₹4,000</strong></div>
+                  <div class="comp-margin">ಲಾಭಾಂಶ: <span id="res-mandi-margin">57%</span></div>
+                  <small data-i18n="comp_mandi_note">8-12% ಕಮಿಷನ್ ಮತ್ತು ಸಾಗಣೆ ವೆಚ್ಚಕ್ಕೆ ಒಳಪಟ್ಟಿರುತ್ತದೆ</small>
+                </div>
+                <div class="comp-col comp-direct">
+                  <span class="comp-tag highlight" data-i18n="comp_direct_tag">ಕೃಷಿ ಮಿತ್ರದಲ್ಲಿ ನೇರ ಮಾರಾಟ</span>
+                  <div class="comp-price" id="res-direct-price">₹28 / kg</div>
+                  <div class="comp-profit">ನಿವ್ವಳ ಲಾಭ: <strong id="res-direct-profit">₹7,000</strong></div>
+                  <div class="comp-margin">ಲಾಭಾಂಶ: <span id="res-direct-margin">100%</span></div>
+                  <small data-i18n="comp_direct_note">ಶೂನ್ಯ ಮಧ್ಯವರ್ತಿಗಳು, ನೇರ UPI / ನಗದು ಪಾವತಿ</small>
+                </div>
+              </div>
+              <div class="margin-summary-callout">
+                <span class="callout-icon">🎉</span>
+                <div>
+                  <strong id="res-extra-profit">+₹3,000 ಹೆಚ್ಚುವರಿ ಲಾಭ</strong>
+                  <p id="res-buyer-savings">ನಿಮ್ಮ ಖರೀದಿದಾರರಿಗೂ ಉಳಿತಾಯವಾಗುತ್ತದೆ!</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 7-Day APMC Price Trend Chart & Sell/Store Advisor -->
+        <div class="apmc-trend-panel hidden" id="apmc-trend-panel"></div>
+
+        <!-- Embedded Karnataka APMC 150+ Taluk Mandi Explorer -->
+        <div class="apmc-board-card" id="apmc-dashboard-explorer"></div>
+      </div>
+
+      <!-- VIEW 5: PRODUCE SALES & ORDERS -->
+      <div class="dash-view-pane" id="view-harvest">
+        <div class="manage-grid">
+          <article class="manage-card" id="listing-card">
+            <div class="card-heading"><span class="card-icon orange-icon">📦</span><span class="section-tag"
+                data-i18n="harv_tag">ನಿಮ್ಮ ಫಸಲು</span></div>
+            <h3 data-i18n="harv_h3">ಮಾರಾಟಕ್ಕೆ ಉತ್ಪನ್ನ ಪಟ್ಟಿ ಮಾಡಿ</h3>
+            <p data-i18n="harv_desc">ಖರೀದಿದಾರರಿಗೆ ನೇರವಾಗಿ ಪ್ರಕಟಿಸಲು ಕೃಷಿ ವರ್ಗ ಮತ್ತು ಬೆಳೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.</p>
+            <form id="productform">
+              <select name="farm_id" data-farm-select required>
+                <option value="">ಹೊಲ ಆಯ್ಕೆಮಾಡಿ</option>
+              </select>
+              <div class="form-row">
+                <select name="category" id="prod-category-dropdown" data-crop-category-select required>
+                  <option value="">ವರ್ಗ ಆಯ್ಕೆಮಾಡಿ</option>
+                </select>
+                <select name="name" id="prod-name-dropdown" data-crop-name-select required>
+                  <option value="">ಮೊದಲು ವರ್ಗ ಆಯ್ಕೆಮಾಡಿ…</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <select name="location" data-farm-district-select required>
+                  <option value="">ಜಿಲ್ಲೆ ಆಯ್ಕೆಮಾಡಿ</option>
+                </select>
+                <select name="production_method">
+                  <option value="conventional" data-i18n="meth_conv">ಸಾಂಪ್ರದಾಯಿಕ (Conventional)</option>
+                  <option value="organic" data-i18n="meth_org">ಸಾವಯವ (Organic)</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <input name="quantity" type="number" min="0.1" step=".1" data-i18n-ph="prod_qty_ph"
+                  placeholder="ಲಭ್ಯವಿರುವ ಪ್ರಮಾಣ" required>
+                <select name="unit" required>
+                  <option value="kg" data-i18n="u_kg">ಕಿಲೋಗ್ರಾಂ (kg)</option>
+                  <option value="quintal" data-i18n="u_qtl">ಕ್ವಿಂಟಾಲ್</option>
+                  <option value="ton" data-i18n="u_ton">ಟನ್</option>
+                  <option value="piece" data-i18n="u_pc">ತುಂಡುಗಳು</option>
+                  <option value="bundle" data-i18n="u_bdl">ಕಟ್ಟುಗಳು</option>
+                  <option value="litre" data-i18n="u_ltr">ಲೀಟರ್</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <input name="price_per_unit" type="number" min=".01" step=".01" data-i18n-ph="prod_price_ph"
+                  placeholder="ಪ್ರತಿ ಘಟಕದ ಬೆಲೆ ₹" required>
+                <input name="quality" data-i18n-ph="prod_qual_ph" placeholder="ಗುಣಮಟ್ಟ (ಉದಾ: ಗ್ರೇಡ್ A, ತಾಜಾ)">
+              </div>
+              <label class="file-label"><span data-i18n="prod_photo_lbl">ಉತ್ಪನ್ನದ ಫೋಟೋ ಸೇರಿಸಿ (ಐಚ್ಛಿಕ)</span><input
+                  name="image" type="file" accept="image/*"></label>
+              <button class="btn btn-primary" type="submit"><span data-i18n="btn_publish">ಪಟ್ಟಿ ಪ್ರಕಟಿಸಿ</span><svg
+                  width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M3 11L11 3M11 3H5M11 3v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></button>
+            </form>
+          </article>
+          <article class="manage-card">
+            <div class="card-heading"><span class="card-icon">📬</span><span class="section-tag"
+                data-i18n="ord_tag">ಗ್ರಾಹಕರ ಆರ್ಡರ್‌ಗಳು</span></div>
+            <h3 data-i18n="ord_h3">ಬಂದಿರುವ ಆರ್ಡರ್‌ಗಳು ಮತ್ತು ಪೂರೈಕೆ</h3>
+            <p data-i18n="ord_desc">ನಿಮ್ಮ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ನಿಂದಲೇ ಖರೀದಿದಾರರ ಆರ್ಡರ್‌ಗಳನ್ನು ಸ್ವೀಕರಿಸಿ ಅಥವಾ ಕಳುಹಿಸಿ.</p>
+            <div id="orders-fulfillment-box">ಗ್ರಾಹಕರ ಆರ್ಡರ್‌ಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ…</div>
+          </article>
+        </div>
+        <article class="manage-card" style="margin-top:20px">
+          <div class="card-heading"><span class="card-icon green-icon">🏷️</span><span class="section-tag"
+              data-i18n="inv_tag">ನನ್ನ ದಾಸ್ತಾನು</span></div>
+          <h3 data-i18n="inv_h3">ನಿಮ್ಮ ಸಕ್ರಿಯ ಉತ್ಪನ್ನ ಪಟ್ಟಿಗಳನ್ನು ನಿರ್ವಹಿಸಿ</h3>
+          <div id="my-listings-manager">ನಿಮ್ಮ ಪಟ್ಟಿಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ…</div>
+        </article>
+      </div>
+
+      <!-- VIEW 5B: BUYER CART & ORDERS -->
+      <div class="dash-view-pane" id="view-buyer">
+        <div class="manage-grid">
+          <article class="manage-card">
+            <div class="card-heading"><span class="card-icon green-icon">🛒</span><span class="section-tag"
+                data-i18n="buy_cart_tag">ಸಕ್ರಿಯ ಕಾರ್ಟ್</span></div>
+            <h3 data-i18n="buy_cart_h3">ನಿಮ್ಮ ಉತ್ಪನ್ನ ಕಾರ್ಟ್</h3>
+            <p data-i18n="buy_cart_desc">ಕೆಳಗಿನ ಮಾರುಕಟ್ಟೆಯಿಂದ ತಾಜಾ ಉತ್ಪನ್ನಗಳನ್ನು ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ, ಡೆಲಿವರಿ ಅಥವಾ ಪಿಕಪ್
+              ಆಯ್ಕೆಮಾಡಿ ಆರ್ಡರ್ ಮಾಡಿ.</p>
+            <div id="buyer-cart-box">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</div>
+          </article>
+          <article class="manage-card">
+            <div class="card-heading"><span class="card-icon">📦</span><span class="section-tag"
+                data-i18n="buy_ord_tag">ಆರ್ಡರ್ ಟ್ರ್ಯಾಕಿಂಗ್</span></div>
+            <h3 data-i18n="buy_ord_h3">ನಿಮ್ಮ ಖರೀದಿಗಳು ಮತ್ತು ವಿಮರ್ಶೆಗಳು</h3>
+            <p data-i18n="buy_ord_desc">ಆರ್ಡರ್ ಸ್ಥಿತಿಯನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ, ಬಾಕಿ ಆರ್ಡರ್ ರದ್ದುಗೊಳಿಸಿ ಅಥವಾ ರೈತರಿಗೆ ರೇಟಿಂಗ್
+              ನೀಡಿ.</p>
+            <div id="buyer-orders-box">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</div>
+          </article>
+        </div>
+      </div>
+
+      <!-- VIEW 6: FARM FINANCES -->
+      <div class="dash-view-pane" id="view-finances">
+        <div id="finances-tools-host"></div>
+      </div>
+
+      <!-- VIEW 6B: GOVT SCHEMES & SUBSIDIES -->
+      <div class="dash-view-pane" id="view-schemes">
+        <div id="schemes-host">Loading schemes…</div>
+      </div>
+
+      <!-- VIEW 6C: ADMIN CONSOLE -->
+      <div class="dash-view-pane" id="view-admin">
+        <div id="admin-tools-host" class="tool-grid"></div>
+      </div>
+
+      <!-- VIEW 7: ROADMAP & THINGS TO COME -->
+      <div class="dash-view-pane" id="view-roadmap">
+        <div class="roadmap-header">
+          <span class="section-tag" data-i18n="road_tag">ವೇದಿಕೆಯ ಮಾರ್ಗಸೂಚಿ</span>
+          <h2 data-i18n="road_h2">ಲೈವ್ ಸೇವೆಗಳು ಮತ್ತು ಮುಂದಿನ ಸೌಲಭ್ಯಗಳು</h2>
+          <p data-i18n="road_desc">ಕೃಷಿ ಮಿತ್ರದಲ್ಲಿ ಈಗಾಗಲೇ ಲಭ್ಯವಿರುವ ಲೈವ್ ಸೇವೆಗಳು ಮತ್ತು ಮುಂದೆ ಬರಲಿರುವ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು
+            ನೋಡಿ.</p>
+        </div>
+        <div class="roadmap-grid">
+          <div class="roadmap-card roadmap-live">
+            <div class="roadmap-icon">📊</div>
+            <span class="roadmap-badge status-live" data-i18n="rm1_b">✅ ಈಗ ಲೈವ್ (Live Now)</span>
+            <h3 data-i18n="rm1_t">ಕರ್ನಾಟಕ APMC ಲೈವ್ ಮಂಡಿ API</h3>
+            <p data-i18n="rm1_d">ಕರ್ನಾಟಕದ 31 ಜಿಲ್ಲೆಗಳು ಮತ್ತು 150+ ತಾಲೂಕು ಮಂಡಿಗಳ ದೈನಂದಿನ ಆಗಮನ ಮತ್ತು ಬೆಲೆ ದರಗಳ ನೈಜ-ಸಮಯದ
+              ಟಿಕ್ಕರ್.</p>
+          </div>
+          <div class="roadmap-card">
+            <div class="roadmap-icon">🛰️</div>
+            <span class="roadmap-badge status-testing" data-i18n="rm2_b">ಪರೀಕ್ಷೆಯಲ್ಲಿದೆ (Q1 2027)</span>
+            <h3 data-i18n="rm2_t">ಉಪಗ್ರಹ ಮಣ್ಣಿನ ತೇವಾಂಶ ಮತ್ತು NDVI ಸೂಚ್ಯಂಕ</h3>
+            <p data-i18n="rm2_d">ಮ್ಯಾನುಯಲ್ ಸೆನ್ಸರ್‌ಗಳಿಲ್ಲದೆಯೇ ಬೆಳೆಯ ಆರೋಗ್ಯ ಮತ್ತು ತೇವಾಂಶವನ್ನು ಉಪಗ್ರಹ ಚಿತ್ರಗಳ ಮೂಲಕ
+              ಪರಿಶೀಲಿಸುವ ವ್ಯವಸ್ಥೆ.</p>
+          </div>
+          <div class="roadmap-card roadmap-live">
+            <div class="roadmap-icon">🎙️</div>
+            <span class="roadmap-badge status-live" data-i18n="rm3_b">✅ ಈಗ ಲೈವ್ (Live Now)</span>
+            <h3 data-i18n="rm3_t">ಕನ್ನಡ ಧ್ವನಿ ಸಹಾಯಕ (Voice Assistant)</h3>
+            <p data-i18n="rm3_d">ಟೈಪ್ ಮಾಡುವ ಅಗತ್ಯವಿಲ್ಲದೆ ರೈತರು ನೇರವಾಗಿ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಬೆಳೆ ಮಾಹಿತಿ ಮತ್ತು ರೋಗ ಸಲಹೆ
+              ಪಡೆಯುವ ಸೌಲಭ್ಯ.</p>
+          </div>
+          <div class="roadmap-card">
+            <div class="roadmap-icon">🚜</div>
+            <span class="roadmap-badge status-planning" data-i18n="rm4_b">ಯೋಜನೆಯಲ್ಲಿದೆ</span>
+            <h3 data-i18n="rm4_t">ಡ್ರೋನ್ ಸಿಂಪಡಣೆ ಮತ್ತು ಹಾರ್ವೆಸ್ಟರ್ ಬಾಡಿಗೆ</h3>
+            <p data-i18n="rm4_d">ಸಮೀಪದ ಟ್ರ್ಯಾಕ್ಟರ್, ಕೊಯ್ಲು ಯಂತ್ರ ಮತ್ತು ಡ್ರೋನ್ ಸಿಂಪಡಣೆ ಯಂತ್ರಗಳನ್ನು ಗಂಟೆಗಳ ದರದಲ್ಲಿ ಬುಕ್
+              ಮಾಡುವ ಸೇವೆ.</p>
+          </div>
+          <div class="roadmap-card roadmap-live">
+            <div class="roadmap-icon">⚡</div>
+            <span class="roadmap-badge status-live" data-i18n="rm5_b">✅ ಈಗ ಲೈವ್ (Live Now)</span>
+            <h3 data-i18n="rm5_t">ತತ್‌ಕ್ಷಣದ UPI QR ಪಾವತಿ ಮತ್ತು PDF ರಶೀದಿ</h3>
+            <p data-i18n="rm5_d">ಆರ್ಡರ್‌ಗಳಿಗೆ ನೇರ UPI QR ಪಾವತಿ ಮತ್ತು ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದಾದ PDF ರಶೀದಿ.</p>
+          </div>
+          <div class="roadmap-card">
+            <div class="roadmap-icon">❄️</div>
+            <span class="roadmap-badge status-dev" data-i18n="rm6_b">ಅಭಿವೃದ್ಧಿಯಲ್ಲಿದೆ</span>
+            <h3 data-i18n="rm6_t">ಜಿಲ್ಲಾ ಶೀತಲ ಗೃಹ (Cold Storage) ಜಾಲ</h3>
+            <p data-i18n="rm6_d">ಮಾರುಕಟ್ಟೆ ಬೆಲೆ ಕಡಿಮೆಯಾದಾಗ ಈರುಳ್ಳಿ, ಟೊಮೆಟೊ ಮತ್ತು ಹಣ್ಣುಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಸಂಗ್ರಹಿಸಲು
+              ಹತ್ತಿರದ ಶೀತಲ ಗೃಹ ಹುಡುಕಾಟ.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── Recent Activity (after login, no duplicate forms) ───── -->
+    <section id="workspace" class="workspace hidden">
+      <div id="tools" class="tool-grid hidden"></div>
+      <div class="activity-card" id="activity-card">
+        <div class="activity-title">
+          <div><span class="section-tag" data-i18n="act_tag">ಇತ್ತೀಚಿನ ಚಟುವಟಿಕೆ</span>
+            <h3 data-i18n="act_h3">ಆರ್ಡರ್‌ಗಳು ಮತ್ತು ನವೀಕರಣಗಳು</h3>
+          </div><span class="activity-spark">✦</span>
+        </div>
+        <div id="activity"></div>
+      </div>
+    </section>
+
+    <!-- ───── Marketplace ───── -->
+    <section id="market" class="market-section">
+      <div class="market-head">
+        <div>
+          <span class="section-tag" data-i18n="mkt_tag">ಹೊಲದಿಂದ ಮಾರುಕಟ್ಟೆಗೆ</span>
+          <h2 data-i18n="mkt_h2">ಸ್ಥಳೀಯ ಹೊಲಗಳಿಂದ ತಾಜಾ ಉತ್ಪನ್ನ.</h2>
+          <p data-i18n="mkt_desc">ನಿಮ್ಮ ಸುತ್ತಮುತ್ತಲಿನ ರೈತರು ಪಟ್ಟಿ ಮಾಡಿದ ಉತ್ಪನ್ನಗಳನ್ನು ಬೆಲೆ ಮತ್ತು ಲಭ್ಯತೆಯೊಂದಿಗೆ ನೋಡಿ.</p>
+        </div>
+        <div class="market-badge"><svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 11L11 3M11 3H5M11 3v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg> <span data-i18n="mkt_badge">ರೈತರಿಂದ ನೇರವಾಗಿ</span></div>
+      </div>
+      <div class="filter-bar">
+        <label class="search-field"><svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6" />
+            <path d="M12 12l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg><input id="search" data-i18n-ph="search_ph" placeholder="ಉತ್ಪನ್ನ ಹುಡುಕಿ"><button type="button" id="search-voice-btn" class="voice-mic-btn" title="Voice search (Kannada / English)">🎙️</button></label>
+        <button type="button" id="btn-near-me" class="btn btn-secondary near-me-btn" data-i18n="near_me"
+          title="Filter produce in your detected location">📍 ನನ್ನ ಹತ್ತಿರ</button>
+        <select id="market-category" data-crop-category-select aria-label="Filter by category">
+          <option value="" data-i18n="all_cats">ಎಲ್ಲಾ ವರ್ಗಗಳು</option>
+        </select>
+        <select id="market-location" aria-label="Filter by district">
+          <option value="" data-i18n="all_dists">ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳು</option>
+          <option>Bagalkot</option>
+          <option>Bidar</option>
+          <option>Chamarajanagar</option>
+          <option>Chikkaballapura</option>
+          <option>Gadag</option>
+          <option>Haveri</option>
+          <option>Koppal</option>
+          <option>Ramanagara</option>
+          <option>Vijayapura</option>
+          <option>Vijayanagara</option>
+          <option>Yadgir</option>
+          <option>Bengaluru Urban</option>
+          <option>Bengaluru Rural</option>
+          <option>Belagavi</option>
+          <option>Ballari</option>
+          <option>Chikkamagaluru</option>
+          <option>Chitradurga</option>
+          <option>Dakshina Kannada</option>
+          <option>Davanagere</option>
+          <option>Dharwad</option>
+          <option>Hassan</option>
+          <option>Kalaburagi</option>
+          <option>Kodagu</option>
+          <option>Kolar</option>
+          <option>Mandya</option>
+          <option>Mysuru</option>
+          <option>Raichur</option>
+          <option>Shivamogga</option>
+          <option>Tumakuru</option>
+          <option>Udupi</option>
+          <option>Uttara Kannada</option>
+        </select>
+        <input id="max-price" type="number" min="1" data-i18n-ph="max_price_ph" placeholder="ಗರಿಷ್ಠ ಬೆಲೆ ₹">
+        <select id="market-sort" aria-label="Sort listings">
+          <option value="newest" data-i18n="sort_newest">ಹೊಸದು ಮೊದಲು</option>
+          <option value="price" data-i18n="sort_price">ಕಡಿಮೆ ಬೆಲೆ</option>
+        </select>
+      </div>
+      <div id="products" class="products"></div>
+    </section>
+
+    <!-- ───── Footer ───── -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a class="brand footer-brand" href="/">
+            <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                <path d="M10 2C6 2 3 5 3 9c0 3 2 6 5 8l2 1 2-1c3-2 5-5 5-8 0-4-3-7-7-7Z" fill="#a5c261" />
+                <path d="M10 5v10M7 8c2-2 4-2 6 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round" />
+              </svg></span>
+            <span class="brand-text">ಕೃಷಿ<span class="brand-light" data-i18n="brand_sub">ಮಿತ್ರ</span></span>
+          </a>
+          <p class="footer-desc" data-i18n="foot_desc">ಕರ್ನಾಟಕದಾದ್ಯಂತ ಮಾಹಿತಿಯುಕ್ತ ಕೃಷಿ ಮತ್ತು ನೇರ ವ್ಯಾಪಾರಕ್ಕಾಗಿ ಸಾಧನಗಳು.
+          </p>
+        </div>
+        <div class="footer-links-col">
+          <strong data-i18n="foot_plat">ವೇದಿಕೆ</strong>
+          <a href="#features" data-i18n="nav_features">ವೈಶಿಷ್ಟ್ಯಗಳು</a>
+          <a href="#market" data-i18n="nav_market">ಮಾರುಕಟ್ಟೆ</a>
+          <a href="#account" data-i18n="nav_cta">ಪ್ರಾರಂಭಿಸಿ</a>
+        </div>
+        <div class="footer-links-col">
+          <strong data-i18n="foot_res">ಸಂಪನ್ಮೂಲಗಳು</strong>
+          <a href="#account" data-i18n="foot_tools">ಕೃಷಿ ಸಾಧನಗಳು</a>
+          <a href="#account" data-i18n="foot_weather">ಹವಾಮಾನ</a>
+          <a href="#account" data-i18n="foot_advisor">ಬೆಳೆ ಸಲಹೆಗಾರ</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="foot_copy">© 2026 ಕೃಷಿ ಮಿತ್ರ. ಕೃಷಿ, ಇನ್ನಷ್ಟು ಸ್ಪಷ್ಟವಾಗಿದೆ.</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ───── Karnataka APMC Live Mandi Explorer Modal ───── -->
+  <div class="apmc-modal-backdrop hidden" id="apmc-explorer-modal" role="dialog" aria-modal="true"
+    aria-labelledby="apmc-modal-title">
+    <div class="apmc-modal-shell">
+      <div class="apmc-modal-header">
+        <div>
+          <span class="section-tag" data-i18n="apmc_modal_tag">ಅಗ್‌ಮಾರ್ಕ್‌ನೆಟ್ ಸಿಂಕ್ · ಕರ್ನಾಟಕ ರಾಜ್ಯ</span>
+          <h2 id="apmc-modal-title" data-i18n="apmc_modal_h2">ಕರ್ನಾಟಕ APMC ಲೈವ್ ಮಂಡಿ ಸೂಚ್ಯಂಕ (150+ ತಾಲೂಕು ಮಂಡಿಗಳು)</h2>
+        </div>
+        <button type="button" class="apmc-modal-close" id="apmc-modal-close" aria-label="Close APMC Explorer">✕</button>
+      </div>
+      <div class="apmc-modal-body" id="apmc-modal-explorer"></div>
+    </div>
+  </div>
+
+  <!-- ───── Direct Farmer UPI QR Modal ───── -->
+  <div class="apmc-modal-backdrop hidden" id="upi-qr-modal" role="dialog" aria-modal="true"
+    aria-labelledby="upi-modal-title">
+    <div class="apmc-modal-shell" style="max-width:480px">
+      <div class="apmc-modal-header">
+        <div>
+          <span class="section-tag" data-i18n="upi_tag">0% ಮಧ್ಯವರ್ತಿ ಶುಲ್ಕ · ನೇರ ಪಾವತಿ</span>
+          <h2 id="upi-modal-title" data-i18n="upi_h2">UPI QR ಪಾವತಿ</h2>
+        </div>
+        <button type="button" class="apmc-modal-close" id="upi-modal-close" aria-label="Close UPI Modal">✕</button>
+      </div>
+      <div class="apmc-modal-body" id="upi-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ───── Help chat ───── -->
+  <button id="help-chat-toggle" class="help-chat-toggle" type="button" aria-expanded="false"
+    aria-controls="help-chat-panel" aria-label="Open Krushi Mitra app help">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+      <circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.5" />
+      <path d="M7.5 7.5a2.5 2.5 0 014.6 1.3c0 1.7-2.6 1.7-2.6 3.2M10 14.5h.01" stroke="currentColor" stroke-width="1.5"
+        stroke-linecap="round" />
+    </svg>
+    <span class="help-chat-toggle-label" data-i18n="help_label">ಸಹಾಯ</span>
+  </button>
+  <section id="help-chat-panel" class="help-chat-panel hidden" aria-label="Krushi Mitra application help">
+    <header class="help-chat-header">
+      <div><span class="help-chat-kicker" data-i18n="help_kicker">ಕೃಷಿ ಮಿತ್ರ ಸಹಾಯ</span>
+        <h2 data-i18n="help_h2">ಆಪ್ ಬಗ್ಗೆ ಕೇಳಿ</h2>
+        <p data-i18n="help_sub">ಖಾತೆ, ಹೊಲ, ಪಟ್ಟಿ ಮತ್ತು ಆರ್ಡರ್‌ಗಳ ಬಗ್ಗೆ ತ್ವರಿತ ಸಹಾಯ.</p>
+      </div>
+      <button id="help-chat-close" class="help-chat-close" type="button" aria-label="Close app help">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M5 5l8 8M13 5l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
+    </header>
+    <div id="help-chat-messages" class="help-chat-messages" aria-live="polite" aria-relevant="additions"></div>
+    <div class="help-chat-suggestions" aria-label="Suggested questions">
+      <button type="button" data-help-question="How do I create an account?">ಖಾತೆ ತೆರೆಯುವುದು ಹೇಗೆ?</button>
+      <button type="button" data-help-question="How do I save a farm?">ಹೊಲ ಉಳಿಸುವುದು ಹೇಗೆ?</button>
+      <button type="button" data-help-question="How do I list produce?">ಉತ್ಪನ್ನ ಮಾರಾಟ ಹೇಗೆ?</button>
+      <button type="button" data-help-question="apmc mandi live price margin">APMC ದರಗಳು</button>
+    </div>
+    <form id="help-chat-form" class="help-chat-form">
+      <label class="sr-only" for="help-chat-input">Ask a question about Krushi Mitra</label>
+      <input id="help-chat-input" name="question" maxlength="500" autocomplete="off" data-i18n-ph="help_ph"
+        placeholder="ಆಪ್ ಬಳಸುವ ಬಗ್ಗೆ ಕೇಳಿ…" required>
+      <button type="submit" aria-label="Send question"><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M2 8h12M10 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg></button>
+    </form>
+    <p class="help-chat-footnote" data-i18n="help_foot">ಆಪ್ ಮಾರ್ಗದರ್ಶನ ಮಾತ್ರ · ನಿಮ್ಮ ಸಂದೇಶ ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿರುತ್ತದೆ.</p>
+  </section>
+
+  <script src="/static/i18n.js"></script>
+  <script src="/static/app.js"></script>
+  <script src="/static/workspace.js"></script>
+  <script src="/static/help-chat.js"></script>
+</body>
+
+</html>

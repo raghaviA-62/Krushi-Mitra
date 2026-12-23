@@ -1,0 +1,1 @@
+Place training datasets here only when their license permits use. The project does not bundle PlantVillage, crop recommendation data, or other third-party datasets. Check data source, labels, geographic relevance, and evaluation quality before using a trained model for farm decisions.

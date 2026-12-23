@@ -1,0 +1,12 @@
+APP_NAME=Krushi Mitra
+SECRET_KEY=8d188523cf03faa6441f6732ab39a8adaaf28b1e1188a670c32ac5e6ea5c4d36569fbfdfac12500c211496d213d07712
+DATABASE_URL=postgresql+psycopg://postgres:raghavi@localhost:5432/krushi_mitra
+ACCESS_TOKEN_MINUTES=60
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=change-this-before-use
+# Optional agricultural RAG response service (OpenAI-compatible chat completions)
+LLM_API_KEY=
+LLM_BASE_URL=https://api.openai.com/v1
+LLM_MODEL=gpt-4o-mini
+UPLOAD_DIR=uploads
+MODEL_DIR=trained_models
